@@ -1,0 +1,17 @@
+jupyter
+pandas
+python-dotenv
+pydantic
+httpx
+openai
+anthropic
+langchain-core
+langchain-openai
+langchain-anthropic
+langchain-mistralai
+transformers
+torch
+sentencepiece
+nltk
+rouge-score
+bert-score
