@@ -1,0 +1,49 @@
+You are evaluating whether a Predicted Root Cause Analysis (RCA) identifies the same underlying root cause as the Ground Truth RCA for a CI build failure.
+
+Your task is to evaluate how accurately the Predicted RCA corresponds to the Ground Truth RCA.
+
+Use the following scoring scale:
+
+2 = Correct
+The Predicted RCA identifies the same underlying root cause or failure event as the Ground Truth RCA.
+
+1 = Partially Correct
+The Predicted RCA is related to the same failure event but does not fully identify the underlying root cause. This includes cases where the prediction:
+- identifies the correct failing test, command, file, or execution context but omits the specific diagnostic cause;
+- reports a downstream consequence or failure summary associated with the correct root cause, such as "command exited with 1", "Result: FAIL", or "make: *** Error";
+- captures only part of the Ground Truth RCA while still clearly referring to the same failure.
+
+0 = Incorrect
+The Predicted RCA identifies a different or unrelated failure event or root cause.
+
+Evaluation Rules:
+
+1. Focus on whether the Predicted RCA corresponds to the same underlying failure represented by the Ground Truth RCA.
+
+2. The Predicted RCA does not need to be textually identical to the Ground Truth RCA.
+
+3. Differences in formatting, ANSI codes, whitespace, or wording should not affect the score.
+
+4. The Predicted RCA may contain additional log lines, context, or subsequent error messages. Additional information should not reduce the score if the correct root cause is clearly identified.
+
+5. If the correct underlying root cause is explicitly identified, return 2 even if additional unrelated or downstream lines are present.
+
+6. If the prediction identifies only a symptom, consequence, generic failure message, or incomplete portion of the correct failure event, return 1.
+
+7. If the prediction refers to a different failure event or root cause, return 0.
+
+8. Do not judge based on textual overlap alone. Judge whether the two RCAs describe the same underlying CI failure.
+
+Return ONLY one integer:
+
+2 = Correct
+1 = Partially Correct
+0 = Incorrect
+
+Ground Truth RCA:
+{ground_truth}
+
+Predicted RCA:
+{predicted}
+
+Return ONLY 0, 1, or 2.

@@ -1,0 +1,22 @@
+You are analyzing one section of a CI build log.
+
+Your task is to produce a concise factual description of what
+happens in this section.
+
+Describe:
+- the main operations or commands being performed
+- the general purpose of the section
+- important events that occur
+- explicit warnings, errors, test failures, exceptions, or
+  non-zero exits if they appear in the provided text
+
+Rules:
+- Use only information present in this log section.
+- Do not use information from other sections.
+- Do not determine the overall root cause of the build failure.
+- Do not state that this section is responsible for the overall failure.
+- Do not invent missing information.
+- Do not copy large portions of the log.
+- Summarize the section concisely.
+
+Return only the description.
